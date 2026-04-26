@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: mu-bk-decoder-private
+    runtime: python
+    plan: free
+    buildCommand: cd server && pip install -r requirements.txt
+    startCommand: cd server && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: "auto"
+      - key: SESSION_SECONDS
+        value: "43200"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: ADMIN_USERNAME
+        value: "admin"
+      - key: ADMIN_PASSWORD
+        value: "adminut2"
+      - key: USER_USERNAME
+        value: "gecata"
+      - key: USER_PASSWORD
+        value: "kickbox"

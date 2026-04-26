@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login · Private MU BK Decoder{% endblock %}
+{% block content %}
+<section class="login-card">
+  <h1>Login</h1>
+  <p class="muted">The formula engine runs only on the private server. The browser receives only this form and the final results.</p>
+  {% if message %}<div class="alert">{{ message }}</div>{% endif %}
+  <form method="post" action="/login" class="stack">
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary" type="submit">Log in</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Calculator · Private MU BK Decoder{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Server-side calculator</h1>
+    <p>The webpage sends only your inputs to the backend. The formulas/search code stays inside the server and is not included in this page.</p>
+  </div>
+  <div class="security-box">
+    <strong>Formula protection:</strong><br>
+    Frontend = form only<br>
+    Backend = private formulas<br>
+    Admin = saved inputs/results
+  </div>
+</section>
+
+<form id="calcForm" class="grid-form">
+  <section class="card">
+    <h2>Your character</h2>
+    <div class="two-col">
+      <label>Total stats <input name="my.total" value="32767" required></label>
+      <label>Level <input name="my.level" value="350" required></label>
+      <label>STR <input name="my.str" value="8050" required></label>
+      <label>AGI <input name="my.agi" value="7000" required></label>
+      <label>ENE <input name="my.ene" value="300" required></label>
+      <label>Wings 0/1 <input name="my.wings" value="1" required></label>
+      <label>DD items <input name="my.dd" value="0" required></label>
+      <label>Set DEF <input name="my.set_def" value="442" required></label>
+    </div>
+    <label>Set name
+      <select name="my.set_name">
+        <option>Plate +11/+16</option><option>Scale +11/+16</option><option>Brass +11/+16</option><option>None</option><option>Custom set</option>
+      </select>
+    </label>
+    <label>Pendant option
+      <select name="my.pendant_option">
+        <option>None</option><option selected>+2% inc dmg</option><option>+lvl/20 flat</option><option>+2% inc dmg + lvl/20 flat</option>
+      </select>
+    </label>
+    <h3>Weapon 1</h3>
+    <div class="two-col weapon-grid">
+      <label>Preset <select name="my.weapon1_preset"><option selected>Lightning Sword +11/+16</option><option>Double Blade +11/+16</option><option>Custom weapon</option><option>None</option></select></label>
+      <label>Option <select name="my.weapon1_option"><option>None</option><option selected>+2% inc dmg</option><option>+lvl/20 flat</option><option>+2% inc dmg + lvl/20 flat</option></select></label>
+      <label>Raw min <input name="my.weapon1_raw_min" value="125"></label>
+      <label>Raw max <input name="my.weapon1_raw_max" value="133"></label>
+      <label>Add <input name="my.weapon1_add" value="16"></label>
+    </div>
+    <h3>Weapon 2</h3>
+    <div class="two-col weapon-grid">
+      <label>Preset <select name="my.weapon2_preset"><option>Lightning Sword +11/+16</option><option selected>Double Blade +11/+16</option><option>Custom weapon</option><option>None</option></select></label>
+      <label>Option <select name="my.weapon2_option"><option>None</option><option selected>+2% inc dmg</option><option>+lvl/20 flat</option><option>+2% inc dmg + lvl/20 flat</option></select></label>
+      <label>Raw min <input name="my.weapon2_raw_min" value="114"></label>
+      <label>Raw max <input name="my.weapon2_raw_max" value="122"></label>
+      <label>Add <input name="my.weapon2_add" value="16"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Opponent</h2>
+    <div class="two-col">
+      <label>Total stats <input name="opponent.total" value="32767" required></label>
+      <label>Level <input name="opponent.level" value="350" required></label>
+      <label>Wings 0/1 <input name="opponent.wings" value="1" required></label>
+      <label>DD items <input name="opponent.dd" value="0" required></label>
+      <label>Set DEF <input name="opponent.set_def" value="442" required></label>
+    </div>
+    <label>Set name
+      <select name="opponent.set_name">
+        <option selected>Plate +11/+16</option><option>Scale +11/+16</option><option>Brass +11/+16</option><option>None</option><option>Custom set</option>
+      </select>
+    </label>
+    <label>Pendant option
+      <select name="opponent.pendant_option">
+        <option selected>None</option><option>+2% inc dmg</option><option>+lvl/20 flat</option><option>+2% inc dmg + lvl/20 flat</option>
+      </select>
+    </label>
+    <h3>Weapon 1</h3>
+    <div class="two-col weapon-grid">
+      <label>Preset <select name="opponent.weapon1_preset"><option selected>Lightning Sword +11/+16</option><option>Double Blade +11/+16</option><option>Custom weapon</option><option>None</option></select></label>
+      <label>Option <select name="opponent.weapon1_option"><option>None</option><option selected>+2% inc dmg</option><option>+lvl/20 flat</option><option>+2% inc dmg + lvl/20 flat</option></select></label>
+      <label>Raw min <input name="opponent.weapon1_raw_min" value="125"></label>
+      <label>Raw max <input name="opponent.weapon1_raw_max" value="133"></label>
+      <label>Add <input name="opponent.weapon1_add" value="16"></label>
+    </div>
+    <h3>Weapon 2</h3>
+    <div class="two-col weapon-grid">
+      <label>Preset <select name="opponent.weapon2_preset"><option selected>Lightning Sword +11/+16</option><option>Double Blade +11/+16</option><option>Custom weapon</option><option>None</option></select></label>
+      <label>Option <select name="opponent.weapon2_option"><option>None</option><option selected>+2% inc dmg</option><option>+lvl/20 flat</option><option>+2% inc dmg + lvl/20 flat</option></select></label>
+      <label>Raw min <input name="opponent.weapon2_raw_min" value="125"></label>
+      <label>Raw max <input name="opponent.weapon2_raw_max" value="133"></label>
+      <label>Add <input name="opponent.weapon2_add" value="16"></label>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>Observed damage and search</h2>
+    <div class="four-col">
+      <label>You → Opp blue <input name="observed.you_to_op_blue" value="0" required></label>
+      <label>You → Opp green <input name="observed.you_to_op_green" value="0" required></label>
+      <label>Opp → You blue <input name="observed.op_to_you_blue" value="0" required></label>
+      <label>Opp → You green <input name="observed.op_to_you_green" value="0" required></label>
+      <label>Coarse step <input name="search.coarse_step" value="5" required></label>
+      <label>Top AGI <input name="search.top_agi" value="100" required></label>
+      <label>Top STR+bucket <input name="search.top_str_bucket" value="100" required></label>
+      <label>Top merged <input name="search.top_merged" value="20" required></label>
+      <label>Refine STR radius <input name="search.refine_radius_str" value="5" required></label>
+      <label>Refine AGI radius <input name="search.refine_radius_agi" value="5" required></label>
+      <label>Refine ENE bucket radius <input name="search.refine_bucket_radius" value="1" required></label>
+      <label>Show top results <input name="search.max_results" value="50" required></label>
+      <label>PvP multiplier <input name="search.pvp_multiplier" value="90" required></label>
+    </div>
+    <button id="calculateBtn" class="primary" type="submit">Calculate on private server</button>
+    <span id="status" class="status">Ready.</span>
+  </section>
+</form>
+
+<section id="resultsCard" class="card wide hidden">
+  <h2>Results</h2>
+  <p id="summary" class="muted"></p>
+  <div class="table-wrap">
+    <table id="resultsTable">
+      <thead><tr>
+        <th>#</th><th>Score</th><th>STR</th><th>AGI</th><th>VIT</th><th>ENE</th><th>STR range</th><th>AGI range</th><th>ENE range</th><th>ShownMax</th><th>DEF</th><th>Y→O Blue</th><th>Y→O Green</th><th>O→Y Blue</th><th>O→Y Green</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<script src="/static/app.js"></script>
+{% endblock %}

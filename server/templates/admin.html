@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin · Private MU BK Decoder{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Admin submissions</h1>
+    <p>Every submitted input is saved here with the returned result or error.</p>
+  </div>
+  <a class="button" href="/admin/export.json">Export all JSON</a>
+</section>
+
+<section class="card wide">
+  <form method="get" action="/admin" class="filter-form">
+    <label>User
+      <select name="username">
+        <option value="">All users</option>
+        {% for u in users %}<option value="{{ u.username }}" {% if filter_username == u.username %}selected{% endif %}>{{ u.username }} · {{ u.role }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Limit <input name="limit" value="{{ limit }}"></label>
+    <button class="primary" type="submit">Filter</button>
+  </form>
+</section>
+
+<section class="card wide">
+  <h2>Saved inputs</h2>
+  {% if not submissions %}
+    <p class="muted">No submissions yet.</p>
+  {% endif %}
+  {% for s in submissions %}
+    <article class="submission">
+      <div class="submission-head">
+        <strong>#{{ s.id }}</strong>
+        <span>{{ s.created_at }}</span>
+        <span>{{ s.username }}</span>
+        <span>{{ s.ip_address }}</span>
+        {% if s.error_text %}<span class="badge bad">error</span>{% else %}<span class="badge good">ok</span>{% endif %}
+      </div>
+      {% if s.error_text %}<p class="alert">{{ s.error_text }}</p>{% endif %}
+      <details>
+        <summary>View submitted inputs</summary>
+        <pre>{{ s.payload_json }}</pre>
+      </details>
+      {% if s.result_json %}
+      <details>
+        <summary>View result</summary>
+        <pre>{{ s.result_json }}</pre>
+      </details>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}
